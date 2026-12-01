@@ -24,6 +24,8 @@ $("joinNick").value = nick; $("nick").value = nick;
 
 const be = await createBackend("player");
 $("demoNote").hidden = be.mode !== "demo";
+let netOk = be.mode !== "mqtt";
+if (be.onStatus) be.onStatus(c => { netOk = c; renderOnline(); });
 
 // ---------- writing my record ----------
 function record() { return { nick: nick || "익명 봇", hue, x: me.x, y: me.y, d: me.d, run: me.run, fell: me.fell, done: me.done, gems: me.gems, best: me.best, last: me.last, pc: me.pc, runs: me.runs, prog, epoch, online: true }; }
@@ -197,8 +199,8 @@ const board = G.createBoard($("cv"), $("bw"), () => ({
 
 function renderOnline() {
   const n = Object.values(players).filter(r => r && r.online && r.nick).length;
-  $("odot").classList.toggle("on", joined);
-  $("otext").textContent = `${n}명 접속 중`;
+  $("odot").classList.toggle("on", joined && netOk);
+  $("otext").textContent = !netOk ? "다시 연결 중…" : (be.room ? `방 ${be.room} · ` : "") + `${n}명 접속 중`;
 }
 function renderLB() {
   const list = [...others()];

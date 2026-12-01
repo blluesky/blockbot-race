@@ -14,7 +14,8 @@ const epochOf = g => `${g.round}:${g.seed}:${g.resetId}`;
 const seenCheer = new Map();
 
 // ---------- login ----------
-if (be.mode === "demo") { $("loginHelp").textContent = "데모 모드: 아무 이메일·비밀번호나 입력하면 들어가요."; }
+if (be.mode === "demo") { $("loginHelp").textContent = "데모 모드: 아무 아이디·비밀번호나 입력하면 들어가요."; }
+if (be.mode === "firebase") { $("loginHelp").textContent = "Firebase 콘솔에서 만든 관리자 이메일로 로그인하세요."; }
 async function enter(info) {
   if (!info) return;
   $("who").textContent = info.email || "관리자";
@@ -32,7 +33,7 @@ async function enter(info) {
 $("loginForm").addEventListener("submit", async e => {
   e.preventDefault(); $("loginErr").textContent = ""; $("loginBtn").disabled = true;
   try { await enter(await be.signInAdmin($("email").value.trim(), $("pw").value)); }
-  catch (err) { console.error(err); $("loginErr").textContent = "로그인하지 못했어요. 이메일·비밀번호를 확인해 주세요."; }
+  catch (err) { console.error(err); $("loginErr").textContent = "로그인하지 못했어요. 아이디·비밀번호를 확인해 주세요."; }
   $("loginBtn").disabled = false;
 });
 $("logout").onclick = async () => { await be.signOut(); location.reload(); };
@@ -84,8 +85,18 @@ $("allowLoop").addEventListener("change", e => setGame({ allowLoop: e.target.che
 $("noticeSend").onclick = () => { setGame({ notice: $("noticeIn").value.trim().slice(0, 200) }); toast("공지를 보냈어요"); };
 $("noticeIn").addEventListener("keydown", e => { if (e.key === "Enter") $("noticeSend").click(); });
 $("noticeClear").onclick = () => { $("noticeIn").value = ""; setGame({ notice: "" }); };
-const joinUrl = new URL("play.html", location.href).href;
+const joinU = new URL("play.html", location.href);
+if (be.room) joinU.search = "?room=" + be.room;
+const joinUrl = joinU.href;
 $("joinUrl").textContent = joinUrl;
+$("roomIn").value = be.room || "";
+$("roomIn").disabled = $("roomGo").disabled = $("roomNew").disabled = be.mode !== "mqtt";
+const goRoom = r => { r = String(r).toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24); if (r) location.search = "?room=" + r; };
+$("roomGo").onclick = () => goRoom($("roomIn").value);
+$("roomIn").addEventListener("keydown", e => { if (e.key === "Enter") goRoom($("roomIn").value); });
+$("roomNew").onclick = () => goRoom("class-" + Math.random().toString(36).slice(2, 6));
+if (be.onStatus) be.onStatus(c => { $("connState").textContent = c ? `● 실시간 연결됨 · 방 ${be.room}` : "○ 다시 연결 중…"; });
+else $("connState").textContent = be.mode === "demo" ? "데모 모드" : "";
 $("copyUrl").onclick = () => {
   navigator.clipboard?.writeText(joinUrl).then(() => toast("링크를 복사했어요"), () => { const r = document.createRange(); r.selectNodeContents($("joinUrl")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); });
 };
