@@ -75,12 +75,12 @@
 </div>
 
 <div class="overlay" id="joinOv">
-  <form class="join" id="joinForm">
+  <form class="join" id="joinForm" onsubmit="return false">
     <h2>입장하기</h2>
     <p class="sub" style="margin:0">친구들이 알아볼 수 있는 이름을 정해 주세요.</p>
     <label for="joinNick">이름 (최대 12자)<input id="joinNick" maxlength="12" autocomplete="off" required></label>
     <p class="err" id="joinErr"></p>
-    <button class="run" type="submit" id="joinBtn">입장 ▶</button>
+    <button class="run" type="submit" id="joinBtn" disabled>연결 중…</button>
   </form>
 </div>
 

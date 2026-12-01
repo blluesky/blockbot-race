@@ -24,6 +24,7 @@ $("joinNick").value = nick; $("nick").value = nick;
 
 const be = await createBackend("player");
 $("demoNote").hidden = be.mode !== "demo";
+$("joinBtn").disabled = false; $("joinBtn").textContent = "입장 ▶";
 let netOk = be.mode !== "mqtt";
 if (be.onStatus) be.onStatus(c => { netOk = c; renderOnline(); });
 

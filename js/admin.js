@@ -8,6 +8,7 @@ let lastPhase = "", lastBeep = -1;
 const toast = G.toaster($("toast"));
 const be = await createBackend("admin");
 $("demoNote").hidden = be.mode !== "demo";
+$("loginBtn").disabled = false; $("loginBtn").textContent = "로그인";
 
 let gm = G.game({}), rawGame = null, players = {}, map = G.genMap(gm.seed), isAdmin = false;
 const epochOf = g => `${g.round}:${g.seed}:${g.resetId}`;
