@@ -1,0 +1,24 @@
+{
+  "rules": {
+    "admins": {
+      ".read": "auth != null",
+      ".write": false
+    },
+    "game": {
+      ".read": "auth != null",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+    "players": {
+      ".read": "auth != null",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid && root.child('game/banned').child($uid).val() !== true",
+        "nick": { ".validate": "newData.isString() && newData.val().length <= 12" },
+        "prog": { ".validate": "newData.isString() && newData.val().length <= 60" },
+        "x": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 8" },
+        "y": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 8" },
+        "best": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 900" }
+      }
+    }
+  }
+}

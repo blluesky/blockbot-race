@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>블록봇 보석 레이스</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1><a href="index.html" style="color:inherit;text-decoration:none">블록봇 <span>보석</span> 레이스</a></h1>
+      <p class="sub">블록으로 로봇을 코딩해서 보석을 모으세요. 같은 맵에서 친구들 로봇도 실시간으로 움직여요.</p>
+    </div>
+    <div class="hdr-right">
+      <span class="status" id="status">대기 중</span>
+      <label class="chip" for="nick">이름 <input id="nick" maxlength="12" autocomplete="off" style="width:8.5em;padding:2px 6px"></label>
+      <span class="chip"><span class="dot" id="odot"></span><span id="otext">연결 중…</span></span>
+    </div>
+  </header>
+
+  <div class="demo" id="demoNote" hidden>로컬 데모 모드예요. 같은 컴퓨터의 같은 브라우저 탭끼리만 연결돼요. 여러 기기에서 하려면 README의 Firebase 설정을 해 주세요.</div>
+  <div class="banner notice" id="notice" hidden><b>📢</b><p id="noticeText"></p></div>
+  <div class="banner spot" id="spot" hidden><b id="spotTitle"></b><div class="mini" id="spotCode"></div></div>
+
+  <div class="main">
+    <section class="board-card" aria-label="게임 보드">
+      <div class="board-top">
+        <span class="round" id="roundLbl">맵 #1</span>
+        <span class="chip" id="timer" hidden></span>
+      </div>
+      <div class="board-wrap" id="bw">
+        <canvas id="cv" aria-label="9×9 격자 보드"></canvas>
+        <div class="board-veil" id="veil"><b id="veilBig">대기 중</b><span id="veilSmall">선생님이 시작하면 로봇을 실행할 수 있어요. 지금 코드를 미리 짜 두세요!</span></div>
+        <div class="toast" id="toast" role="status"></div>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--wall)"></i>벽 (부딪히면 제자리)</span>
+        <span><i style="background:var(--hole)"></i>구멍 (빠지면 끝)</span>
+        <span><i style="background:var(--gem)"></i>보석</span>
+      </div>
+      <div class="cheers" id="cheers"><span class="lbl">응원 보내기</span></div>
+    </section>
+
+    <div class="side">
+      <section class="card">
+        <h2>블록 상자 <small>눌러서 추가</small></h2>
+        <div class="palette" id="palette"></div>
+      </section>
+      <section class="card">
+        <h2>내 프로그램 <small id="cnt">0 / 20 블록</small></h2>
+        <div class="program" id="program"></div>
+        <div class="runrow">
+          <button class="run" id="runBtn" type="button">▶ 실행</button>
+          <button class="btn" id="undoBtn" type="button">↩ 마지막 빼기</button>
+          <button class="btn" id="clearBtn" type="button">모두 지우기</button>
+        </div>
+        <span class="why" id="why"></span>
+        <div class="score">
+          <div><b id="sGems">0/6</b><span>이번 실행 보석</span></div>
+          <div><b id="sLast">–</b><span>이번 점수</span></div>
+          <div><b id="sBest">0</b><span>내 최고점</span></div>
+        </div>
+        <p class="rule">점수 = 보석 × 100 · 전부 모으면 +300 · 블록 하나마다 −10. 반복 블록으로 코드를 짧게 만들면 더 높은 점수!</p>
+      </section>
+      <section class="card">
+        <h2>실시간 순위 <small id="lbCount"></small></h2>
+        <ol class="lb" id="lb"></ol>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="joinOv">
+  <form class="join" id="joinForm">
+    <h2>입장하기</h2>
+    <p class="sub" style="margin:0">친구들이 알아볼 수 있는 이름을 정해 주세요.</p>
+    <label for="joinNick">이름 (최대 12자)<input id="joinNick" maxlength="12" autocomplete="off" required></label>
+    <p class="err" id="joinErr"></p>
+    <button class="run" type="submit" id="joinBtn">입장 ▶</button>
+  </form>
+</div>
+
+<script type="module" src="js/player.js"></script>
+</body>
+</html>

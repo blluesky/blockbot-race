@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>블록봇 보석 레이스</title>
+<meta name="description" content="블록으로 로봇을 코딩해 보석을 모으는 실시간 멀티플레이 코딩 게임. 30명이 같은 맵에서 함께 겨뤄요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{font-family:var(--font-display);font-size:1.5rem;color:var(--ink);text-decoration:none}
+  .logo span{color:var(--gem)}
+  .nav-links{display:flex;gap:8px;flex-wrap:wrap}
+  .nav-links a{text-decoration:none}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:24px 8px}
+  @media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+  .hero h1{font-size:clamp(2.6rem,6.5vw,4.6rem);line-height:1.02}
+  .hero h1 span{display:block;color:var(--ink)}
+  .lead{font-size:1.12rem;color:var(--muted);max-width:34em;margin:16px 0 22px}
+  .cta{display:flex;gap:10px;flex-wrap:wrap}
+  .cta a{text-decoration:none;display:inline-flex;align-items:center}
+  .cta .run{font-size:1.35rem;padding:12px 26px;border-radius:12px}
+  .cta .btn{padding:12px 18px;border-radius:12px}
+  .facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px}
+  .facts div{display:flex;flex-direction:column}
+  .facts b{font-family:var(--font-display);font-weight:400;font-size:1.8rem;line-height:1.1}
+  .facts span{font-size:.8rem;color:var(--muted)}
+  .demo-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 60px -30px rgba(20,30,60,.35)}
+  .demo-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+  .demo-bar b{font-family:var(--font-display);font-weight:400;font-size:1.1rem;color:var(--ink)}
+  section.block{display:flex;flex-direction:column;gap:16px;padding-block:28px 4px}
+  section.block > h2{font-family:var(--font-display);font-weight:400;font-size:2rem;margin:0;text-wrap:balance}
+  section.block > p{margin:0;color:var(--muted);max-width:44em}
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  @media (max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+  .step .n{font-family:var(--font-display);font-size:2.2rem;line-height:1;color:var(--move)}
+  .step h3{margin:0;font-size:1.1rem}
+  .step p{margin:0;color:var(--muted);font-size:.93rem}
+  .blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+  .bi{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .bi .blk{flex:none}
+  .bi p{margin:0;font-size:.9rem;color:var(--muted)}
+  .example{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  @media (max-width:760px){.example{grid-template-columns:minmax(0,1fr)}}
+  .ex{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+  .ex h3{margin:0;font-size:1rem;display:flex;justify-content:space-between;gap:8px}
+  .ex h3 b{font-family:var(--font-display);font-weight:400;font-size:1.3rem;color:var(--ok)}
+  .ex h3 b.lo{color:var(--muted)}
+  .ex .mini{background:var(--tile);border-radius:10px;padding:8px}
+  .ex p{margin:0;font-size:.88rem;color:var(--muted)}
+  .teacher{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+  @media (max-width:760px){.teacher{grid-template-columns:minmax(0,1fr)}}
+  .teacher ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
+  .teacher li::marker{color:var(--move)}
+  .teacher h2{font-family:var(--font-display);font-weight:400;font-size:1.8rem;margin:0 0 6px}
+  .teacher .side-cta{display:flex;flex-direction:column;gap:10px}
+  .teacher .side-cta a{text-decoration:none;text-align:center}
+  footer{color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:16px;margin-top:20px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  footer a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="사이트">
+    <a class="logo" href="index.html">블록봇 <span>보석</span> 레이스</a>
+    <div class="nav-links">
+      <a class="btn" href="#how">게임 방법</a>
+      <a class="btn" href="#teacher">선생님용</a>
+      <a class="btn primary" href="play.html">참가하기 ▶</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1><span>블록으로 코딩하고</span><span style="color:var(--gem)">보석을 모아라!</span></h1>
+      <p class="lead">블록을 이어 붙여 로봇에게 길을 알려 주세요. 반 친구들 로봇이 같은 맵에서 실시간으로 움직이고, 가장 짧은 코드로 보석을 다 모은 사람이 1등이에요.</p>
+      <div class="cta">
+        <a class="run" href="play.html">▶ 게임 참가하기</a>
+        <a class="btn" href="#how">어떻게 하나요?</a>
+      </div>
+      <div class="facts">
+        <div><b>30명</b><span>동시에 같은 맵에서</span></div>
+        <div><b>8가지</b><span>코딩 블록</span></div>
+        <div><b>설치 없음</b><span>휴대폰·태블릿·PC 브라우저</span></div>
+      </div>
+    </div>
+    <div class="demo-card" aria-label="자동으로 움직이는 데모 로봇">
+      <div class="demo-bar"><b>미리 보기</b><span id="demoInfo">보석 0/6</span></div>
+      <div class="board-wrap" id="demoWrap"><canvas id="demoCv"></canvas></div>
+      <div class="mini" id="demoCode" aria-label="데모 로봇이 실행 중인 블록"></div>
+    </div>
+  </header>
+
+  <section class="block" id="how">
+    <h2>이렇게 해요</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>이름 넣고 입장</h3><p>선생님이 알려 준 링크로 들어와 친구들이 알아볼 수 있는 이름을 정해요.</p></div>
+      <div class="step"><span class="n">2</span><h3>블록으로 코딩</h3><p>블록 상자에서 블록을 눌러 순서대로 쌓아요. 시작 전 대기 시간에도 미리 짤 수 있어요.</p></div>
+      <div class="step"><span class="n">3</span><h3>실행하고 고치기</h3><p>▶ 실행으로 로봇을 움직이고, 벽에 부딪히거나 구멍에 빠지면 코드를 고쳐 다시 도전해요.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>코딩 블록</h2>
+    <div class="blocks">
+      <div class="bi"><span class="blk">⬆ 앞으로</span><p>바라보는 방향으로 한 칸</p></div>
+      <div class="bi"><span class="blk turn">↺ 왼쪽 돌기</span><p>제자리에서 왼쪽으로 90°</p></div>
+      <div class="bi"><span class="blk turn">↻ 오른쪽 돌기</span><p>제자리에서 오른쪽으로 90°</p></div>
+      <div class="bi"><span class="blk jump">⤴ 점프</span><p>두 칸 앞으로. 벽이나 구멍을 넘어가요</p></div>
+      <div class="bi"><span class="blk loop">🔁 3번 반복 {</span><p>} 까지의 블록을 2·3·4번 되풀이</p></div>
+      <div class="bi"><span class="blk loop">} 반복 끝</span><p>반복할 부분이 여기서 끝나요</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>짧은 코드가 이겨요</h2>
+    <p>점수 = 보석 × 100 · 6개 전부 모으면 +300 · 블록 하나마다 −10. 똑같이 움직여도 반복 블록을 쓰면 점수가 올라가요.</p>
+    <div class="example">
+      <div class="ex">
+        <h3>반복 없이 <b class="lo">블록 6개 · −60점</b></h3>
+        <div class="mini" id="exA"></div>
+        <p>앞으로를 하나씩 쌓으면 블록이 금방 늘어나요.</p>
+      </div>
+      <div class="ex">
+        <h3>반복 사용 <b>블록 3개 · −30점</b></h3>
+        <div class="mini" id="exB"></div>
+        <p>같은 6칸 이동을 블록 세 개로! (닫는 } 는 세지 않아요)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="teacher">
+    <div class="teacher">
+      <div>
+        <h2>선생님·진행자용 관제실</h2>
+        <ul>
+          <li>제한 시간을 정하고 3초 카운트다운으로 다 같이 시작</li>
+          <li>⏸ 모두 멈춤으로 실행·편집을 잠그고 설명하기</li>
+          <li>참가자 30명의 코드와 실행 중인 블록을 실시간으로 보기</li>
+          <li>📺 좋은 코드를 모든 화면에 띄워 함께 이야기하기</li>
+          <li>새 맵, 점수 초기화, 전체 초기화, 공지 보내기</li>
+          <li>최대 블록 수와 점프·반복 블록 허용을 판마다 바꾸기</li>
+        </ul>
+      </div>
+      <div class="side-cta">
+        <a class="btn blue" href="admin.html">관제실 열기 →</a>
+        <a class="btn" href="play.html">참가 화면 미리 보기</a>
+        <p class="rule">관제실은 관리자로 등록된 계정만 조작할 수 있어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>블록봇 보석 레이스</span>
+    <span><a href="play.html">참가하기</a> · <a href="admin.html">관제실</a></span>
+  </footer>
+</div>
+<script type="module" src="js/home.js"></script>
+</body>
+</html>
