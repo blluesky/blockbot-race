@@ -1,7 +1,10 @@
 import { createBackend } from "./backend.js";
 import * as G from "./game.js";
+import { sfx, music, mountToggles } from "./sound.js";
 
 const $ = id => document.getElementById(id);
+mountToggles(document.querySelector(".hdr-right"));
+let lastPhase = "", lastBeep = -1;
 const toast = G.toaster($("toast"));
 const be = await createBackend("admin");
 $("demoNote").hidden = be.mode !== "demo";
@@ -104,7 +107,7 @@ function start() {
     const now = be.now();
     for (const [id, raw] of Object.entries(players)) {
       if (!raw?.cheer) continue; const c = G.cleanPlayer(id, raw);
-      if (c.cheer && c.cheer.t > (seenCheer.get(id) || 0)) { seenCheer.set(id, c.cheer.t); if (now - c.cheer.t < 4000) board.burst(c.x, c.y, c.cheer.e); }
+      if (c.cheer && c.cheer.t > (seenCheer.get(id) || 0)) { seenCheer.set(id, c.cheer.t); if (now - c.cheer.t < 4000) { board.burst(c.x, c.y, c.cheer.e); sfx.pop(); } }
     }
     scheduleRender();
   });
@@ -133,6 +136,10 @@ function renderStatus() {
   else if (ph === "playing") t = "무제한";
   else if (ph === "ended") t = "끝";
   $("bigTimer").textContent = t;
+  if (ph === "countdown") { const n = Math.ceil((gm.startsAt - now) / 1000); if (n !== lastBeep) { lastBeep = n; sfx.beep(); } } else lastBeep = -1;
+  music.setFast(ph === "playing" && !!gm.endsAt && gm.endsAt - now < 30000);
+  music.setDuck(ph === "locked");
+  if (ph !== lastPhase) { if (lastPhase && ph === "playing") sfx.go(); if (lastPhase && ph === "ended") sfx.end(); lastPhase = ph; }
   $("lockBtn").textContent = gm.locked ? "▶ 다시 진행" : "⏸ 모두 멈춤";
   $("lockBtn").disabled = !(ph === "playing" || ph === "locked");
   $("endBtn").disabled = ph === "ended" || ph === "lobby";

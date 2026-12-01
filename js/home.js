@@ -1,7 +1,9 @@
 // 홈페이지: 스스로 길을 찾아 보석을 모으는 데모 로봇 (서버 연결 없음)
 import * as G from "./game.js";
+import { sfx, mountToggles } from "./sound.js";
 
 const $ = id => document.getElementById(id);
+mountToggles(document.querySelector(".nav-links"));
 G.renderChips($("exA"), "FFFFFF");
 G.renderChips($("exB"), "3FF]");
 
@@ -44,7 +46,7 @@ function tick() {
   }
   const c = queue.shift();
   const r = G.step(map, bot, gems, c);
-  if (r === "gem") board.burst(bot.x, bot.y, "💎");
+  if (r === "gem") { board.burst(bot.x, bot.y, "💎"); sfx.gem(); }
   history.push(c); if (history.length > 9) history.shift();
   G.renderChips($("demoCode"), history.join(""), { hl: history.length - 1 });
   $("demoInfo").textContent = `보석 ${bot.gems}/${map.gems.length}`;
